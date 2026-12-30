@@ -51,11 +51,10 @@ export const PROJECTS: Project[] = [
     description:
       "Token-aware multi-agent orchestrator that runs budgeted coding tasks against existing repos, using Claude for hard steps and a local Ollama model for cheap ones, and commits only when the project's real build and test gates pass.",
     longDescription:
-      "Designer, engineer, tester, and reviewer agents run in sequence over a provider abstraction with three tiers: Claude through the Claude Agent SDK (drawing on a subscription rather than metered API credits), Claude Haiku, and a local Qwen model on my homelab GPU through Ollama. Workspace mode points the pipeline at an existing repo through a per-project profile of real gate commands; a verifier runs the project's actual typecheck, build, and tests, feeds failures back to the engineer, escalates from the local model to Claude after repeated failures, and commits to a branch only when everything passes. Per-run and per-day token budgets pause runs between steps, every step is checkpointed to SQLite so paused runs resume where they left off, and local tokens are tracked separately so they never count against paid limits. A planner turns a goal into an ordered task backlog that a backlog driver works through, and a bootstrap command creates a new repo that passes its gates from day one. I've used it for a handful of runs against this portfolio and Stickler's Gate, including a local-model run that documented a C# script behind a Unity batch-mode compile gate and landed as a pull request. Written in TypeScript with a Vitest suite.",
+      "Designer, engineer, tester, and reviewer agents run in sequence over a provider abstraction with three tiers: Claude through the Claude Agent SDK (drawing on a subscription rather than metered API credits), Claude Haiku, and a local Qwen model on my homelab GPU through Ollama. Workspace mode points the pipeline at an existing repo through a per-project profile of real gate commands; a verifier runs the project's actual typecheck, build, and tests, feeds failures back to the engineer, escalates from the local model to Claude after repeated failures, and commits to a branch only when everything passes. Per-run and per-day token budgets pause runs between steps, every step is checkpointed to SQLite so paused runs resume where they left off, and local tokens are tracked separately so they never count against paid limits. A planner turns a goal into an ordered task backlog that a backlog driver works through, and a bootstrap command creates a new repo that passes its gates from day one. I've used it for a handful of runs against this portfolio and a Unity project, including a local-model run that documented a C# script behind a Unity batch-mode compile gate and landed as a pull request. Written in TypeScript with a Vitest suite.",
     tags: ["TypeScript", "Claude Agent SDK", "Ollama", "SQLite", "Vitest", "Multi-Agent"],
     status: "In Progress",
     link: "#",
-    github: "https://github.com/amihali1/agent-orchestrator",
   },
   {
     title: "Skycast",
@@ -69,18 +68,6 @@ export const PROJECTS: Project[] = [
     link: "https://amihali1.github.io/skycast/",
     demo: "https://amihali1.github.io/skycast/",
     github: "https://github.com/amihali1/skycast",
-  },
-  {
-    title: "Stickler's Gate",
-    slug: "sticklers-gate",
-    description:
-      "Turn-based tactical RPG for Android and iOS in Unity and C#: a stick-figure parody of Baldur's Gate built on D&D 5e-style rules.",
-    longDescription:
-      "A mobile RPG that pairs genuine stakes with comedic writing. d20 rolls, ability scores, armor class, saving throws, and advantage/disadvantage drive a grid-based tactical combat system with movement, ranges, and per-encounter battlefields. The architecture is ScriptableObject-driven with an event-based UI, so classes, enemies, abilities, items, and encounters are data assets rather than code. Combat supports multi-target abilities, enemy AI that scores its targets, and an inventory with consumables, with a 12-class roster planned. Quality is enforced by EditMode tests in GitHub Actions (game-ci) on every pull request and a headless autoplay harness that plays full battles with an AI-controlled party, recording screenshots, combat logs, and balance statistics.",
-    tags: ["Unity", "C#", "ScriptableObjects", "GitHub Actions", "Game Design"],
-    status: "In Progress",
-    link: "#",
-    github: "https://github.com/amihali1/sticklers-gate",
   },
   {
     title: "Homelab Infrastructure",
